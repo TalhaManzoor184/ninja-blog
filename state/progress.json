@@ -66,6 +66,18 @@
    "status": "needs_review",
    "title": "How to Discover and Review Power Pages Sites with Power Platform Inventory"
   },
+  "3961": {
+   "at": "2026-11-29 14:02 UTC",
+   "images": 10,
+   "link": "https://thepowerappsninja.com/2026/11/29/how-to-build-multilingual-power-pages-sites-using-the-ai/",
+   "notes": "Created an original, comprehensive tutorial based on the Microsoft announcement and Learn documentation regarding the Power Pages plugin and /add-localization skill. Ensured all prerequisites, steps, example scenario, and limits are accurately covered with sufficient length.",
+   "old_title": "How to Build Multilingual Power Pages Sites Using the AI Coding Plugin",
+   "seo_title": "Power Pages multilingual plugin: Add languages with AI",
+   "slug": "how-to-build-multilingual-power-pages-sites-using-the-ai",
+   "status": "published",
+   "title": "How to Build Multilingual Power Pages Sites Using the AI Coding Plugin",
+   "words": 802
+  },
   "510": {
    "notes": "Dated feedback site link with no lasting technical how-to value.",
    "status": "flagged",
