@@ -78,6 +78,18 @@
    "title": "How to Build Multilingual Power Pages Sites Using the AI Coding Plugin",
    "words": 802
   },
+  "3973": {
+   "at": "2026-12-05 13:38 UTC",
+   "images": 18,
+   "link": "https://thepowerappsninja.com/2026/12/05/how-to-build-dataverse-workflows-with-n8n-and-ai-coding/",
+   "notes": "Created an original developer tutorial based on the November 2026 announcement of Dataverse support in n8n and coding agents. Detailed the concrete setup of Entra ID application users, n8n credential configuration, and an end-to-end deduplicated lead creation scenario. Added a comparison table with Power Automate and guidance for MCP/IDE agent skills.",
+   "old_title": "How to Build Dataverse Workflows with n8n and AI Coding Agents",
+   "seo_title": "Dataverse n8n Integration: Build External AI Workflows",
+   "slug": "how-to-build-dataverse-workflows-with-n8n-and-ai-coding",
+   "status": "published",
+   "title": "How to Build Dataverse Workflows with n8n and AI Coding Agents",
+   "words": 1363
+  },
   "510": {
    "notes": "Dated feedback site link with no lasting technical how-to value.",
    "status": "flagged",
