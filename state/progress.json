@@ -90,6 +90,18 @@
    "title": "How to Build Dataverse Workflows with n8n and AI Coding Agents",
    "words": 1363
   },
+  "3993": {
+   "at": "2026-12-06 13:52 UTC",
+   "images": 10,
+   "link": "https://thepowerappsninja.com/2026/12/06/how-to-create-single-page-application-power-pages-using-ai/",
+   "notes": "Created an original tutorial based on the October 2026 Microsoft Power Platform announcement. Structured clear installation instructions for the Power Platform skills runner and pac CLI, documented the end-to-end provisioning flow, and integrated architectural best practices for modern Power Pages React SPAs.",
+   "old_title": "How to Create Single Page Application (SPA) Power Pages Using AI Coding Tools",
+   "seo_title": "Build Power Pages SPA Sites with AI Coding Tools",
+   "slug": "how-to-create-single-page-application-power-pages-using-ai",
+   "status": "published",
+   "title": "How to Create Single Page Application (SPA) Power Pages Using AI Coding Tools",
+   "words": 1152
+  },
   "510": {
    "notes": "Dated feedback site link with no lasting technical how-to value.",
    "status": "flagged",
