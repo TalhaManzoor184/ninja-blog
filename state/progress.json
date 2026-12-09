@@ -102,6 +102,18 @@
    "title": "How to Create Single Page Application (SPA) Power Pages Using AI Coding Tools",
    "words": 1152
   },
+  "4005": {
+   "at": "2026-12-09 18:13 UTC",
+   "images": 13,
+   "link": "https://thepowerappsninja.com/2026/12/09/how-to-build-and-edit-power-pages-web-templates-using/",
+   "notes": "Adapted from the November 2026 announcement of preview non-SPA support in the Power Pages agentic plugin. Replaced marketing claims with step-by-step setup, configuration requirements, Liquid code samples, and CLI commands. Linked to the site's existing Enhanced Data Model explainer.",
+   "old_title": "How to Build and Edit Power Pages Web Templates Using Agentic Coding Tools",
+   "seo_title": "Power Pages Agentic Coding Tools: Liquid & Template Guide",
+   "slug": "how-to-build-and-edit-power-pages-web-templates-using",
+   "status": "published",
+   "title": "How to Build and Edit Power Pages Web Templates Using Agentic Coding Tools",
+   "words": 1126
+  },
   "510": {
    "notes": "Dated feedback site link with no lasting technical how-to value.",
    "status": "flagged",
