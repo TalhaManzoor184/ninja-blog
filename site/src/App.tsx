@@ -17,9 +17,10 @@ const Crumbs = ({ items }: { items: [string, string?][] }) => (
 const Card = ({ slug }: { slug: string }) => { const t = getTool(slug)!; return (
   <li className="card"><A to={'/' + t.slug} className="text-brand after:absolute after:inset-0"><span className="font-semibold">{t.name}</span></A><p className="mt-1 text-sm text-muted">{t.metaDescription}</p></li>); };
 
-const glyph: Record<string, string> = { 'power-fx': 'fx', color: '◐', json: '{ }', encoding: '⇄', security: '#', 'web-development': '</>' };
-const popular = ['power-fx-cheat-sheet', 'power-fx-formula-checker', 'json-formatter', 'base64-decoder', 'color-picker', 'jwt-decoder'];
+const glyph: Record<string, string> = { 'dynamics-365': 'D', 'power-fx': 'fx', color: '◐', json: '{ }', encoding: '⇄', security: '#', 'web-development': '</>' };
+const popular = ['dynamics-365-ninja-pane', 'power-fx-cheat-sheet', 'power-fx-formula-checker', 'json-formatter', 'base64-decoder', 'color-picker'];
 const homeFaqs = [
+  { q: 'How can I see Dynamics 365 schema names without a Chrome extension?', a: 'Use the Ninja Pane bookmarklet. Drag it to your bookmarks bar once, open a Dynamics 365 record and click the bookmark to see logical names, schema names, the record ID and choice values. Nothing is installed.' },
   { q: 'Are these developer tools really free?', a: 'Yes. Every tool on PowerApps Ninja is free to use and needs no sign-up.' },
   { q: 'Is my data uploaded anywhere?', a: 'No. The tools run in your browser, so pasted JSON, tokens and text stay on your device.' },
   { q: 'Can I use them for Power Apps and Power Automate work?', a: 'Yes. Format the JSON returned by a flow, decode a Base64 value from a connector, or test a pattern before you use it in your app.' },

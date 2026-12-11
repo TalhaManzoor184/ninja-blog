@@ -5,6 +5,7 @@ import { PowerFxReference, PowerFxChecker } from './PowerFx';
 import { SvgToFx } from './SvgToFx';
 import { ColorPicker, ColorConvert } from './ColorTool';
 import { HexConverter } from './HexConverter';
+import { NinjaPaneInstall } from './NinjaPane';
 import { b64encode, b64decode, urlEncode, urlDecode, sha256 } from './codecs';
 export const ui: Record<string, () => ReactElement> = {
   'json-formatter': () => <JsonTool mode="format" />,
@@ -26,4 +27,5 @@ export const ui: Record<string, () => ReactElement> = {
   'uuid-generator': () => <UuidTool />,
   'unix-timestamp-converter': () => <TimestampTool />,
   'regex-tester': () => <RegexTool />,
+  'dynamics-365-ninja-pane': () => <NinjaPaneInstall />,
 };

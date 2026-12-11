@@ -1,0 +1,77 @@
+{
+  "slug": "dynamics-365-ninja-pane",
+  "name": "Ninja Pane for Dynamics 365",
+  "category": "dynamics-365",
+  "title": "Ninja Pane: See Dynamics 365 Schema Names Without an Extension",
+  "metaDescription": "Free bookmarklet for Dynamics 365 and Dataverse. Show logical and schema names, record ID, choice values and hidden fields when Chrome extensions are blocked.",
+  "primaryKeyword": "dynamics 365 schema name without extension",
+  "secondaryKeywords": ["dynamics 365 bookmarklet", "level up for dynamics 365 alternative", "show logical names dynamics 365", "dataverse schema name"],
+  "longTailKeywords": ["how to see field logical name in dynamics 365", "dynamics 365 get record id", "dynamics 365 option set values list", "chrome extension blocked dynamics 365"],
+  "introduction": "Many organizations block Chrome and Edge extensions, so helpers such as Level up for Dynamics 365 or Power Pane cannot be installed. Ninja Pane gives you the most-used features as a bookmarklet instead: a bookmark that runs a small script on the Dynamics 365 page you have open. Drag it to your bookmarks bar once, open any model-driven app record and click it to see logical names, schema names, the record ID, choice values and more. Nothing is installed and nothing leaves your browser.",
+  "features": [
+    "Switch form labels to logical names for fields, tabs and sections, and back again",
+    "List every field on the form with its type, current value and required level",
+    "List all columns of the table from Dataverse metadata, with schema name, type and custom or system",
+    "Show the numeric value and label of every choice (option set) column, including Status Reason",
+    "Copy the record ID (GUID) or a direct link to the record",
+    "Open the record as JSON from the Dataverse Web API",
+    "Show hidden tabs, sections and fields, and unlock read-only fields on screen",
+    "See which fields changed since the form loaded",
+    "Environment details: org URL, unique name, version, your user ID and security roles",
+    "Search inside every list and copy it as CSV; click a value in the first column to copy it"
+  ],
+  "howTo": [
+    "Show your bookmarks bar (Ctrl+Shift+B, or Cmd+Shift+B on Mac).",
+    "Drag the Ninja Pane button above onto the bookmarks bar. If dragging is blocked, use \"Add it by hand\" and paste the code as the bookmark URL.",
+    "Open a record in Dynamics 365 Sales, Customer Service or any model-driven app.",
+    "Click the Ninja Pane bookmark. A panel opens on the right side of the page.",
+    "Pick an action, for example Logical names or Table columns. Click the bookmark again or press Esc to close the panel."
+  ],
+  "useCaseTitle": "Real-world use case: writing a flow or FetchXML query on a locked-down laptop",
+  "useCase": [
+    "You are building a Power Automate flow that updates an account, and the Dataverse action asks for column names such as new_tier or primarycontactid. Your company laptop blocks extensions, and opening the maker portal to look up each column takes several clicks. With Ninja Pane you open the account, click Logical names, and every label on the form shows its logical name. Table columns then lists every column of the table, including ones that are not on the form, with its schema name, so you can search for \"tier\" and click to copy new_tier.",
+    "The same panel helps when a choice column needs a number rather than a label in a filter: Choice values shows that Industry = Consulting is 3. And when a support ticket asks for a record's GUID, Copy record ID gets it in one click."
+  ],
+  "whyUs": "Ninja Pane is free, needs no install and no admin approval, and works in Chrome, Edge and Firefox. It only reads what your own Dynamics 365 user can already see, using the same session as the page, and its source code is public so your IT team can review it. PowerApps Ninja receives nothing.",
+  "examples": [
+    {
+      "title": "Logical names on an account form",
+      "code": "Account Name     ->  name\nMain Phone       ->  telephone1\nIndustry         ->  industrycode\nPrimary Contact  ->  primarycontactid\nSummary (tab)    ->  SUMMARY_TAB"
+    },
+    {
+      "title": "Choice values for the account table",
+      "code": "Column            Value  Label\nindustrycode      1      Accounting\nindustrycode      3      Consulting\nstatuscode        1      Active"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is a bookmarklet?",
+      "a": "A bookmarklet is a bookmark whose address starts with javascript: instead of https:. When you click it, the browser runs that short script on the page you have open. It is not an extension, so it needs no install and no store approval."
+    },
+    {
+      "q": "Does it work when Chrome extensions are blocked by my organization?",
+      "a": "Usually yes. Extension policies block installing extensions, not bookmarks. A few organizations also block javascript: bookmarks with a separate browser policy; in that case the bookmark will do nothing and you will need to ask IT."
+    },
+    {
+      "q": "Is it safe? Does it send my data anywhere?",
+      "a": "It runs inside your Dynamics 365 tab, uses your existing sign-in, and only calls your own Dynamics 365 organization. Nothing is sent to PowerApps Ninja or any other site. The full source code is public on GitHub."
+    },
+    {
+      "q": "Can it change data or bypass security?",
+      "a": "No. It reads data your user can already read. Show hidden and Unlock fields only change what you see on the form; when you save, Dynamics 365 still applies your security roles, field security and business rules."
+    },
+    {
+      "q": "Which versions of Dynamics 365 does it support?",
+      "a": "Dynamics 365 Customer Engagement online (Sales, Customer Service, Field Service and Marketing) and any Power Apps model-driven app on Dataverse, in the Unified Interface. Table columns and Choice values use the Dataverse Web API v9.2."
+    },
+    {
+      "q": "How is this different from Level up or Power Pane?",
+      "a": "Those are browser extensions with more features. Ninja Pane covers the features people use most, such as logical names, record ID, all columns, choice values and hidden fields, without installing anything. If extensions are allowed on your PC, both are good choices too."
+    },
+    {
+      "q": "The bookmark does nothing. What should I check?",
+      "a": "Make sure you are on a Dynamics 365 page, not the maker portal or a blank tab, and that the page has finished loading. If you see the message that no Xrm object was found, open a record or a list view and try again."
+    }
+  ],
+  "relatedTools": ["json-formatter", "jwt-decoder", "uuid-generator"]
+}
