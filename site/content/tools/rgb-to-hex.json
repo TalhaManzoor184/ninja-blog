@@ -1,0 +1,68 @@
+{
+ "slug": "rgb-to-hex",
+ "name": "RGB to Hex Converter",
+ "category": "color",
+ "title": "RGB to HEX Converter: Free Color Code Tool with Live Preview",
+ "metaDescription": "Turn RGB values into a HEX color code in one step. See a live preview, check contrast and copy HEX, rgb() or the Power Apps RGBA() formula. Free, no sign-up.",
+ "primaryKeyword": "rgb to hex",
+ "secondaryKeywords": [
+  "rgb to hex converter",
+  "convert rgb to hex",
+  "rgb to hex color",
+  "rgb to hex code"
+ ],
+ "longTailKeywords": [
+  "how to convert rgb to hex by hand",
+  "rgb to hex for power apps"
+ ],
+ "introduction": "Enter red, green and blue values between 0 and 255 and get the matching HEX code. This is handy when a design gives you RGB numbers, such as the arguments of Power Fx RGBA(), and you need a HEX value for CSS or branding documents.",
+ "features": [
+  "Red, green and blue inputs with a live preview",
+  "Values are kept within 0 to 255",
+  "Copy HEX, rgb() or RGBA() with one click"
+ ],
+ "howTo": [
+  "Enter the red, green and blue values.",
+  "Read the HEX code next to the preview.",
+  "Copy the format you need."
+ ],
+ "examples": [
+  {
+   "title": "Power Apps purple",
+   "code": "rgb(116, 39, 116)  ->  #742774"
+  },
+  {
+   "title": "White",
+   "code": "rgb(255, 255, 255)  ->  #FFFFFF"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "How do you convert RGB to HEX by hand?",
+   "a": "Convert each of the three values to base 16 and join them, adding a leading zero when needed. For example 116 is 74 and 39 is 27, so rgb(116, 39, 116) is #742774."
+  },
+  {
+   "q": "What if my RGB value is above 255?",
+   "a": "RGB channels only go from 0 to 255, so the converter limits each value to that range."
+  },
+  {
+   "q": "How do I get the HEX code of a color in Power Apps?",
+   "a": "Look at the RGBA() value in the color property, then enter the first three numbers here. For example RGBA(0, 120, 212, 1) becomes #0078D4."
+  },
+  {
+   "q": "Is HEX the same as hexadecimal?",
+   "a": "Yes. A HEX color code is just the three RGB numbers written in hexadecimal (base 16). To convert other numbers between hex, decimal and binary, use the Hex Converter."
+  }
+ ],
+ "relatedTools": [
+  "hex-to-rgb",
+  "color-picker",
+  "hex-converter"
+ ],
+ "useCaseTitle": "When you need HEX instead of RGB",
+ "useCase": [
+  "Power Apps formulas give you colors as RGBA(red, green, blue, alpha). Branding documents, CSS files, Power BI themes and most design tools prefer HEX codes. Type the three numbers here to get the matching HEX value without opening another app.",
+  "Each RGB channel becomes two HEX digits: 0 becomes 00, 255 becomes FF. That is why every HEX color code has six digits after the # sign.",
+  "If you are building a theme, open the color picker to see shades, tints and a contrast check for the same color."
+ ]
+}

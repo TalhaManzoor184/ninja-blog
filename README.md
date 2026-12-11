@@ -87,3 +87,11 @@ python -m agent.main scan
 python -m agent.main run --dry-run
 python -m pytest -q   # tests: fake WordPress + fake Gemini
 ```
+
+## Tools site (`site/`)
+
+The tools site (thepowerappsninja.com home page, tools, About, `/blog/`) is built by **Actions → Build tools site (with blog list)**, every Monday and on demand. The build downloads the WordPress post list, so the home page ("Latest guides") and `/blog/` link to every post in plain HTML. Download `powerapps-ninja-dist` from the run's Artifacts and extract it in `public_html` (overwrite). The zip has no root `.htaccess` and no `api/config.php`, so WordPress and the contact form's secret on the server are not touched.
+
+Its sitemap is `tools-sitemap.xml`; `/sitemap.xml` belongs to the WordPress SEO plugin. **After the first upload, delete the old `sitemap.xml` file from `public_html`** (it hid WordPress's sitemap).
+
+Repo variables `AUTHOR_NAME` and `AUTHOR_CERTS` fill the About page.

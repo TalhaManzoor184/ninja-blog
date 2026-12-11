@@ -1,0 +1,49 @@
+{
+ "slug": "url-encoder",
+ "name": "URL Encoder",
+ "category": "encoding",
+ "title": "URL Encoder: Percent-Encode Text for URLs Online",
+ "metaDescription": "Encode spaces and special characters for query strings and Power Automate URIs, the same way encodeURIComponent does. Free, instant and private.",
+ "primaryKeyword": "url encoder",
+ "secondaryKeywords": [
+  "url encode",
+  "percent encoding",
+  "encode url online",
+  "urlencode"
+ ],
+ "longTailKeywords": [
+  "how to url encode a string",
+  "encode query string parameters"
+ ],
+ "introduction": "Convert text into a form that is safe inside a URL. Spaces, ampersands, slashes and non-ASCII characters are replaced with percent codes such as %20. Use it for query parameters and form values.",
+ "features": [
+  "Encodes every reserved character",
+  "UTF-8 aware",
+  "Instant copy"
+ ],
+ "howTo": [
+  "Paste the text or parameter value.",
+  "Click Encode URL.",
+  "Copy the encoded result."
+ ],
+ "examples": [
+  {
+   "title": "Encoding a value",
+   "code": "a & b = c  ->  a%20%26%20b%20%3D%20c"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Should I encode a whole URL?",
+   "a": "Usually no. Encode each parameter value separately. Encoding a whole URL also encodes the slashes and colons that give it structure."
+  },
+  {
+   "q": "What does %20 mean?",
+   "a": "It is the percent-encoded form of a space character."
+  }
+ ],
+ "relatedTools": [
+  "url-decoder",
+  "base64-encoder"
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "slug": "unix-timestamp-converter",
+ "name": "Unix Timestamp Converter",
+ "category": "web-development",
+ "title": "Unix Timestamp Converter: Epoch to Date and Back",
+ "metaDescription": "Convert a Unix timestamp to a readable UTC and local date, or a date back to epoch seconds. Detects seconds or milliseconds automatically. Free.",
+ "primaryKeyword": "unix timestamp converter",
+ "secondaryKeywords": [
+  "epoch converter",
+  "timestamp to date",
+  "unix time to date",
+  "epoch to human readable"
+ ],
+ "longTailKeywords": [
+  "convert unix timestamp to date online",
+  "current unix timestamp"
+ ],
+ "introduction": "Convert an epoch value to a human-readable date, or a date to a Unix timestamp. The Unix timestamp counts seconds since 1 January 1970 UTC. This tool detects whether your number is in seconds or milliseconds and shows both UTC and local time.",
+ "features": [
+  "Seconds and milliseconds detected automatically",
+  "UTC and local time",
+  "Current timestamp button"
+ ],
+ "howTo": [
+  "Enter a timestamp and click Convert to date, or enter a date and click Convert to timestamp.",
+  "Use Now to fill in the current time.",
+  "Copy the result."
+ ],
+ "examples": [
+  {
+   "title": "Epoch to UTC",
+   "code": "1700000000  ->  2023-11-14T22:13:20.000Z"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Why is my timestamp 13 digits long?",
+   "a": "It is in milliseconds, as produced by JavaScript Date.now(). Ten digits means seconds."
+  },
+  {
+   "q": "What is the year 2038 problem?",
+   "a": "Systems storing seconds in a signed 32-bit integer overflow in January 2038. 64-bit values avoid it."
+  }
+ ],
+ "relatedTools": [
+  "jwt-decoder",
+  "uuid-generator"
+ ]
+}

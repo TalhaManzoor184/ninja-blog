@@ -1,0 +1,49 @@
+{
+ "slug": "url-decoder",
+ "name": "URL Decoder",
+ "category": "encoding",
+ "title": "URL Decoder: Decode %20 and Percent-Encoded Text Online",
+ "metaDescription": "Turn %20, %3A and other percent codes back into readable text. Handles + as a space for query strings. Free, instant and runs in your browser.",
+ "primaryKeyword": "url decoder",
+ "secondaryKeywords": [
+  "url decode",
+  "decode url online",
+  "percent decode",
+  "urldecode"
+ ],
+ "longTailKeywords": [
+  "how to decode a url",
+  "decode percent encoded string"
+ ],
+ "introduction": "Turn percent-encoded text back into something readable. Paste a query string or a full link and see what %20, %26 and %E2%9C%93 actually mean. Plus signs are treated as spaces, as in form submissions.",
+ "features": [
+  "Decodes UTF-8 percent sequences",
+  "Plus signs become spaces",
+  "Clear error for malformed input"
+ ],
+ "howTo": [
+  "Paste the encoded text.",
+  "Click Decode URL.",
+  "Read or copy the result."
+ ],
+ "examples": [
+  {
+   "title": "Decoding",
+   "code": "hello%20world%21  ->  hello world!"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Why do I get an invalid percent-encoding error?",
+   "a": "A % sign must be followed by two hexadecimal digits. A stray % or a broken sequence cannot be decoded."
+  },
+  {
+   "q": "Is decoding safe?",
+   "a": "Yes, it only converts characters. It does not open the link."
+  }
+ ],
+ "relatedTools": [
+  "url-encoder",
+  "base64-decoder"
+ ]
+}

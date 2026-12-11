@@ -1,0 +1,53 @@
+{
+ "slug": "json-minifier",
+ "name": "JSON Minifier",
+ "category": "json",
+ "mode": "minify",
+ "title": "JSON Minifier: Compress JSON Online in One Click",
+ "metaDescription": "Remove spaces and line breaks to shrink JSON payloads and config files. Validates while it minifies. Free, instant and runs in your browser.",
+ "primaryKeyword": "json minifier",
+ "secondaryKeywords": [
+  "minify json",
+  "compress json",
+  "json compressor",
+  "json minify online",
+  "remove whitespace from json"
+ ],
+ "longTailKeywords": [
+  "how to minify json",
+  "minify json online free",
+  "reduce json file size"
+ ],
+ "introduction": "Remove spaces, tabs and line breaks from JSON to make it as small as possible. Minified JSON is useful for API requests, embedded data and anywhere payload size matters. The values stay exactly the same.",
+ "features": [
+  "Removes all unnecessary whitespace",
+  "Validates while it minifies",
+  "Copy or download the result",
+  "Runs locally in your browser"
+ ],
+ "howTo": [
+  "Paste formatted JSON into the input box.",
+  "Click Minify.",
+  "Copy the compact result."
+ ],
+ "examples": [
+  {
+   "title": "Before minifying",
+   "code": "{\n  \"a\": 1,\n  \"b\": [1, 2]\n}"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Does minifying change my data?",
+   "a": "No. Only whitespace outside of strings is removed."
+  },
+  {
+   "q": "How much smaller will it get?",
+   "a": "It depends on how much indentation the original has. Heavily indented files shrink the most."
+  }
+ ],
+ "relatedTools": [
+  "json-formatter",
+  "json-validator"
+ ]
+}

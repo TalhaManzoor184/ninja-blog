@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-server
+.env*
+!.env.example
+
+# secret Power Automate URL: lives only on the server
+public/api/config.php
+.env.production
+dist-server/

@@ -1,0 +1,72 @@
+{
+ "slug": "color-picker",
+ "name": "Color Picker",
+ "category": "color",
+ "title": "Color Picker: Get HEX, RGB, HSL & Power Apps RGBA Codes",
+ "metaDescription": "Pick any color and copy its HEX, RGB, HSL, CMYK, OKLCH or Power Apps RGBA() code. Includes shades, tints, harmonies and a WCAG contrast check. Free.",
+ "primaryKeyword": "color picker",
+ "secondaryKeywords": [
+  "hex color picker",
+  "color code picker",
+  "rgb color picker",
+  "html color picker",
+  "color picker online"
+ ],
+ "longTailKeywords": [
+  "color picker with hex and rgb codes",
+  "find complementary colors online"
+ ],
+ "introduction": "Color decisions in Power Apps come down to numbers: RGBA(116, 39, 116, 1), a HEX code from your brand guide, or ColorValue(\"#742774\"). This color picker lets you choose a color visually, or paste a HEX code, and shows every format at once, including a ready Power Fx RGBA() formula. It also builds shades, tints and color harmonies and checks text contrast, so the colors in your app look consistent and stay readable for everyone.",
+ "features": [
+  "HEX, RGB, HSL, HSV, CMYK and OKLCH codes",
+  "Power Fx RGBA() code for Power Apps",
+  "Shades, tints and tones",
+  "Complementary, analogous, triadic and tetradic harmonies",
+  "WCAG contrast ratios for white and black text",
+  "Screen eyedropper in supported browsers"
+ ],
+ "howTo": [
+  "Drag in the color square and move the hue slider to choose a color, or type a HEX code in the HEX box.",
+  "Read the formats: HEX, RGB, HSL, HSV, CMYK, OKLCH and Power Fx. Click Copy next to the one you need.",
+  "Open the palettes below. Shades and tints give you darker and lighter versions for hover, pressed and disabled states, and harmonies show colors that pair well with your base color.",
+  "Check the contrast boxes. They show the ratio for white text and for black text on your color, and whether it passes WCAG AA or AAA.",
+  "Click any swatch to continue from that color, then copy the final values into your app."
+ ],
+ "examples": [
+  {
+   "title": "Brand HEX code in every format",
+   "code": "HEX      #742774\nRGB      rgb(116, 39, 116)\nHSL      hsl(300, 50%, 30%)\nHSV      hsv(300, 66%, 45%)\nCMYK     cmyk(0%, 66%, 0%, 55%)\nOKLCH    oklch(41.9% 0.145 327.8)\nPower Fx RGBA(116, 39, 116, 1)"
+  },
+  {
+   "title": "Using it in Power Apps",
+   "code": "Fill: RGBA(116, 39, 116, 1)\nHoverFill: ColorFade(RGBA(116, 39, 116, 1), 20%)\nColor: White"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "How do I use a HEX color in Power Apps?",
+   "a": "Use ColorValue(\"#742774\") or convert the HEX code to RGB and write RGBA(116, 39, 116, 1). This picker shows both, and you can paste either one into a Fill, Color or BorderColor property."
+  },
+  {
+   "q": "How do I make a color lighter or darker in Power Apps?",
+   "a": "Use ColorFade. A positive percentage lightens the color and a negative percentage darkens it, for example ColorFade(varBrand, 25%)."
+  },
+  {
+   "q": "What contrast ratio does accessible text need?",
+   "a": "WCAG level AA asks for at least 4.5:1 for normal text and 3:1 for large text. Level AAA asks for 7:1 for normal text."
+  }
+ ],
+ "relatedTools": [
+  "hex-to-rgb",
+  "rgb-to-hex",
+  "power-fx-cheat-sheet"
+ ],
+ "useCaseTitle": "Real-world use case: matching a Power Apps theme to your brand and keeping it readable",
+ "useCase": [
+  "Imagine a client sends a brand guide with a HEX code, say #742774. Power Apps does not accept HEX in the Fill property directly, so you either call ColorValue(\"#742774\") or paste RGBA(116, 39, 116, 1). Paste the HEX code into the picker and copy the Power Fx line. Do this once for each brand color, then store the results as variables or named formulas such as varBrand, so every screen uses the same values.",
+  "Next, build states. A button needs a normal, hover and pressed color. Use the shades and tints on this page to pick fixed values, or let Power Fx calculate them: ColorFade(varBrand, 20%) makes a lighter version and ColorFade(varBrand, -20%) a darker one. Seeing the result here first makes it easier to choose percentages that look right.",
+  "Accessibility is where the contrast checker earns its place. White text on #742774 gives a ratio of 9.2:1, which passes both WCAG AA and AAA for normal text. A light purple with white text may look nice but fail, and users with low vision, or anyone using a phone in bright sunlight, will struggle to read it. Check every button, label and header color before you build the screen, not after the client review.",
+  "Finally, use the harmony palettes to choose accent colors for charts and status badges. Complementary and triadic colors sit far apart on the color wheel, which makes them easier to tell apart than random picks."
+ ],
+ "whyUs": "The picker runs in your browser, so it responds instantly and keeps working on a slow connection once the page has loaded. It is built around Power Apps, with RGBA() output and accessibility checks in the same place, so you do not have to switch between a converter, a palette tool and a contrast checker."
+}

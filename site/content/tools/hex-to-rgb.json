@@ -1,0 +1,73 @@
+{
+ "slug": "hex-to-rgb",
+ "name": "Hex to RGB Converter",
+ "category": "color",
+ "title": "HEX to RGB Converter: Free Color Code Tool with Live Preview",
+ "metaDescription": "Paste any HEX code like #742774 and get RGB values instantly. Copy rgb() for CSS or RGBA() for Power Apps, with a live color preview. Free, no sign-up.",
+ "primaryKeyword": "hex to rgb",
+ "secondaryKeywords": [
+  "hex to rgb converter",
+  "convert hex to rgb",
+  "hex color to rgb",
+  "hex code to rgb"
+ ],
+ "longTailKeywords": [
+  "how to convert hex to rgb manually",
+  "hex to rgb for power apps"
+ ],
+ "introduction": "Type a HEX color code and see its red, green and blue values at once. Short three-digit codes are expanded for you, and you can copy the result as CSS rgb() or as a Power Fx RGBA() formula for Power Apps.",
+ "features": [
+  "Accepts 3-digit and 6-digit HEX codes",
+  "Live color preview",
+  "Copy rgb() and RGBA() with one click",
+  "Shows how readable white and black text is on the color"
+ ],
+ "howTo": [
+  "Type or paste a HEX code into the HEX box.",
+  "Read the red, green and blue values.",
+  "Copy the format you need."
+ ],
+ "examples": [
+  {
+   "title": "Pure red",
+   "code": "#FF0000  ->  rgb(255, 0, 0)"
+  },
+  {
+   "title": "Short HEX code",
+   "code": "#0F8  ->  #00FF88  ->  rgb(0, 255, 136)"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "What does each pair of HEX digits mean?",
+   "a": "The first pair is red, the second is green and the third is blue. Each pair runs from 00 (none) to FF (full, which is 255)."
+  },
+  {
+   "q": "Does it support 3-digit HEX codes?",
+   "a": "Yes. A short code such as #0F8 is expanded to #00FF88 first."
+  },
+  {
+   "q": "How do I convert HEX to RGB by hand?",
+   "a": "Split the code into three pairs and convert each pair from base 16 to base 10. For #742774: 74 is 7×16+4 = 116, 27 is 2×16+7 = 39 and 74 is 116 again, so the result is rgb(116, 39, 116)."
+  },
+  {
+   "q": "How do I use a HEX color in Power Apps?",
+   "a": "Either copy the RGBA() formula from this tool, for example RGBA(116, 39, 116, 1), or wrap the HEX text in ColorValue, for example ColorValue(\"#742774\"). Both work in any color property."
+  },
+  {
+   "q": "What about 8-digit HEX codes with transparency?",
+   "a": "The last two digits are the alpha channel. This converter works with 3- and 6-digit codes; for transparency in Power Apps set the fourth RGBA() argument between 0 and 1."
+  }
+ ],
+ "relatedTools": [
+  "rgb-to-hex",
+  "color-picker",
+  "hex-converter"
+ ],
+ "useCaseTitle": "Using HEX colors in Power Apps",
+ "useCase": [
+  "Brand guides and design tools usually hand you HEX codes, but Power Apps canvas apps set colors with the RGBA() function. Paste the HEX code here and copy the ready-made RGBA() formula straight into a Fill, Color or BorderColor property.",
+  "Power Apps can also read HEX text with ColorValue(\"#742774\"). That is handy when colors are stored as text in Dataverse or SharePoint, but RGBA() is easier to read and lets you change the alpha (transparency) value directly.",
+  "For model-driven apps and Power Pages, CSS accepts both forms, so you can use either the HEX code or the rgb() value in your stylesheet."
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "slug": "uuid-generator",
+ "name": "UUID Generator",
+ "category": "web-development",
+ "title": "UUID Generator: Create up to 500 Random v4 UUIDs (GUIDs)",
+ "metaDescription": "Generate 1 to 500 random version 4 UUIDs at once and copy them in one click. Uses your browser's secure random generator. Free, instant, no sign-up.",
+ "primaryKeyword": "uuid generator",
+ "secondaryKeywords": [
+  "generate uuid",
+  "uuid v4 generator",
+  "random uuid",
+  "guid generator"
+ ],
+ "longTailKeywords": [
+  "generate multiple uuids online",
+  "uuid v4 for database ids"
+ ],
+ "introduction": "Create random version 4 UUIDs for database records, test data and API resources. Values come from the browser's cryptographically secure random generator, and you can produce up to 500 at once.",
+ "features": [
+  "Version 4 (random) UUIDs",
+  "Bulk generation up to 500",
+  "Copy all in one click"
+ ],
+ "howTo": [
+  "Enter how many UUIDs you need.",
+  "Click Generate UUIDs.",
+  "Copy the list."
+ ],
+ "examples": [
+  {
+   "title": "Example UUID",
+   "code": "3b241101-e2bb-4255-8caf-4136c566a962"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Can two UUIDs collide?",
+   "a": "The chance is so small that it is ignored in practice, but uniqueness is statistical rather than guaranteed."
+  },
+  {
+   "q": "Is a UUID the same as a GUID?",
+   "a": "GUID is the name Microsoft uses for the same 128-bit identifier."
+  },
+  {
+   "q": "How do I create a GUID in Power Apps or Power Automate?",
+   "a": "In Power Apps use GUID(). In Power Automate use the expression guid(). Both return a new random version 4 value."
+  },
+  {
+   "q": "What does the 4 in a v4 UUID mean?",
+   "a": "It is the version digit, the first character of the third group. Version 4 UUIDs are built from random numbers rather than time or MAC address."
+  }
+ ],
+ "relatedTools": [
+  "sha256-generator",
+  "base64-encoder",
+  "hex-converter"
+ ],
+ "useCaseTitle": "GUIDs in Dataverse, Power Apps and Power Automate",
+ "useCase": [
+  "Every Dataverse row has a GUID as its primary key, and many APIs expect one when you create records, correlate requests or write test data. This tool gives you valid version 4 values in bulk, ready to paste into a CSV, a JSON payload or a SQL script.",
+  "Inside your apps you rarely need this page: Power Apps has GUID() and Power Automate has the guid() expression. Use the generator when you are preparing data outside the platform, writing documentation or filling in a test plan.",
+  "If a system shows GUIDs with curly braces, such as {3b241101-...}, the value is the same; the braces are only formatting."
+ ]
+}

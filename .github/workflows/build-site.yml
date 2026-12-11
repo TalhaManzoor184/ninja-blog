@@ -1,0 +1,51 @@
+name: Build tools site (with blog list)
+
+# Builds the PowerApps Ninja tools site from site/. The build downloads the WordPress post list,
+# so /blog/ and the home page link to every post in plain HTML that crawlers (and AdSense) can read.
+# Download the zip from the run's Artifacts and extract it in public_html (see site/README.md).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 3 * * 1"   # every Monday, so the blog list stays current
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Build
+        env:
+          VITE_SITE_URL: ${{ vars.SITE_URL || 'https://thepowerappsninja.com' }}
+          VITE_ADSENSE_CLIENT_ID: ${{ vars.ADSENSE_CLIENT_ID || 'ca-pub-2449623955405351' }}
+          VITE_BLOG_URL: ${{ vars.BLOG_URL || 'https://thepowerappsninja.com' }}
+          VITE_AUTHOR_NAME: ${{ vars.AUTHOR_NAME }}
+          VITE_AUTHOR_CERTS: ${{ vars.AUTHOR_CERTS }}
+        run: |
+          npm run build
+          n=$(node -e "console.log(require('./src/data/posts.json').length)")
+          echo "Blog posts in the build: $n"
+          [ "$n" -gt 0 ] || { echo "::error::No blog posts were downloaded; the blog page would be empty."; exit 1; }
+          echo "### Built with $n blog posts" >> "$GITHUB_STEP_SUMMARY"
+      - name: Package (no root .htaccess, no api/config.php)
+        run: |
+          cd dist
+          rm -f .htaccess api/config.php
+          zip -qr ../powerapps-ninja-dist.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: powerapps-ninja-dist
+          path: site/powerapps-ninja-dist.zip
+          retention-days: 30

@@ -1,0 +1,74 @@
+{
+ "slug": "power-fx-cheat-sheet",
+ "name": "Power Fx Cheat Sheet",
+ "category": "power-fx",
+ "title": "Power Fx Cheat Sheet: If, Switch, Filter, Patch + Examples",
+ "metaDescription": "Syntax and copy-ready examples for 58 Power Fx functions: If, Switch, Filter, LookUp, Patch, Collect, DateAdd and more. Search by name or category.",
+ "primaryKeyword": "power fx cheat sheet",
+ "secondaryKeywords": [
+  "power fx functions",
+  "power apps formulas",
+  "power fx reference",
+  "power apps functions list",
+  "power fx examples"
+ ],
+ "longTailKeywords": [
+  "power fx functions with examples",
+  "power apps formula cheat sheet for beginners"
+ ],
+ "introduction": "Power Fx is the formula language behind Power Apps canvas apps, and almost every control property is a Power Fx formula. Remembering the exact syntax of every function is hard, especially which arguments are optional. This Power Fx cheat sheet lists 58 functions that makers use every day, grouped into Logic, Text, Date & Time, Math, Tables, Data and App. Each entry has the syntax, a plain-English description and a short example you can copy into Power Apps Studio.",
+ "features": [
+  "Search by function name or description",
+  "Filter by category",
+  "Copy an example with one click",
+  "Syntax and an example for every function"
+ ],
+ "howTo": [
+  "Type a function name, or a word such as filter, date or collection, into the search box.",
+  "Pick a category button, such as Tables or Data, to narrow the list.",
+  "Read the syntax line. Arguments in square brackets are optional, and [...] means you can repeat the argument.",
+  "Click Copy example and paste it into the right property in Power Apps Studio, then replace the sample names with your own controls, tables and columns.",
+  "Paste longer formulas into the Power Fx Formula Checker to catch typing mistakes before you test the app."
+ ],
+ "examples": [
+  {
+   "title": "Formula: Items property of a gallery",
+   "code": "FirstN(\n  Sort(\n    Filter(Tasks, Status = \"Open\"),\n    DueDate,\n    SortOrder.Ascending\n  ),\n  20\n)"
+  },
+  {
+   "title": "Result",
+   "code": "The gallery shows the 20 open tasks with the earliest due dates. Check Studio for delegation warnings on your data source."
+  },
+  {
+   "title": "Formula: load two lists at the same time",
+   "code": "Concurrent(\n  ClearCollect(colTasks, Tasks),\n  ClearCollect(colUsers, Users)\n)"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "What is the difference between Patch, Collect and SubmitForm?",
+   "a": "Patch creates or updates a record in a data source with the values you choose. Collect adds records to a collection in the app's memory. SubmitForm saves everything entered in an Edit form control and runs the form's validation. Use SubmitForm for forms, Patch for custom saves and Collect for local data."
+  },
+  {
+   "q": "What does delegation mean in Power Apps?",
+   "a": "Delegation means the data source runs the filter or sort instead of the app. When a formula cannot be delegated, Power Apps checks only the first 500 rows by default, up to a maximum of 2,000, so results can be incomplete. Studio shows a blue underline and a warning when this happens."
+  },
+  {
+   "q": "Do I need to memorise Power Fx functions?",
+   "a": "No. Learn the common patterns, look up the syntax when you need it and use IntelliSense in the formula bar. A cheat sheet speeds up the lookup, and the Formula Checker catches typing mistakes."
+  }
+ ],
+ "relatedTools": [
+  "power-fx-formula-checker",
+  "json-formatter",
+  "regex-tester"
+ ],
+ "useCaseTitle": "Real-world use cases: patterns you will use in almost every canvas app",
+ "useCase": [
+  "Start with a form button. The most common Power Fx pattern is validate, then save, then tell the user. If(IsBlank(txtName.Text), Notify(\"Name is required\", NotificationType.Warning), SubmitForm(frmTask)) uses three functions from this sheet (If, IsBlank and Notify) plus SubmitForm to save the data.",
+  "Next, a gallery. A gallery that shows open tasks sorted by due date, limited to 20 rows, can use FirstN(Sort(Filter(Tasks, Status = \"Open\"), DueDate, SortOrder.Ascending), 20) as its Items property. Read it from the inside out: Filter picks the rows, Sort orders them and FirstN limits the result. Most gallery formulas follow this shape.",
+  "Then think about delegation. Canvas apps fetch only 500 rows from a data source by default (you can raise this to 2,000 in the app settings) unless the data source can do the work itself, which is called delegation. Whether Filter, Search or Sort can be delegated depends on the data source and on the condition you use. When Power Apps Studio shows a blue underline and a delegation warning, simplify the condition or filter on an indexed column first, otherwise users will silently miss records.",
+  "Finally, load data quickly. In App OnStart or a screen's OnVisible, use Concurrent() to run several ClearCollect() calls at the same time, and keep formulas readable by naming repeated values with With(). Wrap calls that can fail, such as a flow run, in IfError() so the user sees a friendly message instead of a blank screen."
+ ],
+ "whyUs": "This cheat sheet runs entirely in your browser, with no sign-up and nothing to download. The examples follow patterns from real canvas apps instead of repeating one-line documentation snippets, and every formula can be checked with the Formula Checker on the same site."
+}

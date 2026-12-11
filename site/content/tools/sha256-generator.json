@@ -1,0 +1,49 @@
+{
+ "slug": "sha256-generator",
+ "name": "SHA-256 Generator",
+ "category": "security",
+ "title": "SHA-256 Hash Generator: Free, Instant, In Your Browser",
+ "metaDescription": "Get the SHA-256 hash of any text instantly. Uses your browser's built-in Web Crypto, so your input never leaves your device. Free, no sign-up.",
+ "primaryKeyword": "sha256 generator",
+ "secondaryKeywords": [
+  "sha256 hash",
+  "sha-256 online",
+  "sha256 calculator",
+  "generate sha256"
+ ],
+ "longTailKeywords": [
+  "how to generate a sha256 hash",
+  "sha256 of a string online"
+ ],
+ "introduction": "Compute the SHA-256 hash of any text and get it as 64 hexadecimal characters. Hashes are used to verify file integrity and to fingerprint data. The calculation uses the browser's Web Crypto API and stays on your device.",
+ "features": [
+  "Standard SHA-256 hex output",
+  "UTF-8 text input",
+  "Local processing"
+ ],
+ "howTo": [
+  "Type or paste the text.",
+  "Click Generate SHA-256.",
+  "Copy the hash."
+ ],
+ "examples": [
+  {
+   "title": "Hash of an empty string",
+   "code": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Can a SHA-256 hash be reversed?",
+   "a": "Not directly. It is a one-way function, though weak inputs like common passwords can be guessed."
+  },
+  {
+   "q": "Should I hash passwords with SHA-256?",
+   "a": "No. Use a slow password hash such as bcrypt, scrypt or Argon2 for stored passwords."
+  }
+ ],
+ "relatedTools": [
+  "uuid-generator",
+  "base64-encoder"
+ ]
+}

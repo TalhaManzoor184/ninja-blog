@@ -1,0 +1,76 @@
+{
+ "slug": "json-validator",
+ "name": "JSON Validator",
+ "category": "json",
+ "mode": "validate",
+ "title": "JSON Validator: Find the Exact Line of Your JSON Error",
+ "metaDescription": "Paste JSON and see instantly whether it is valid. Errors show the line and column plus the usual cause, like a trailing comma. Free and private.",
+ "primaryKeyword": "json validator",
+ "secondaryKeywords": [
+  "validate json online",
+  "json checker",
+  "json syntax checker",
+  "check json",
+  "json lint"
+ ],
+ "longTailKeywords": [
+  "how to validate json",
+  "why is my json invalid",
+  "json validator with error line"
+ ],
+ "introduction": "A single misplaced comma can make a whole JSON document invalid, and the Power Platform is strict about it. Parse JSON fails, an HTTP action returns a 400 error or a connector rejects the request. This JSON validator checks the syntax of any JSON you paste and, when something is wrong, reports the line and column of the first error so you can fix it in seconds.",
+ "features": [
+  "Strict JSON syntax check",
+  "Line and column for the first error",
+  "No upload, checked in your browser",
+  "Works with large pasted input"
+ ],
+ "howTo": [
+  "Paste the JSON, or click Open file to load a .json file.",
+  "Click Validate.",
+  "If the JSON is valid you see a green confirmation. If not, read the line and column in the red message.",
+  "Fix the problem in the input box and click Validate again. Repeat until it passes, because the validator reports one error at a time.",
+  "Use Format JSON on the same page when you want the validated result in a readable layout."
+ ],
+ "examples": [
+  {
+   "title": "Input: a title with unescaped quotes",
+   "code": "{\"title\": \"Pump \"A\" check\", \"count\": 3}"
+  },
+  {
+   "title": "Result after clicking Validate (wording varies by browser)",
+   "code": "Invalid JSON at line 1, column 18: Expected ',' or '}' after property value in JSON at position 17 (line 1 column 18)"
+  },
+  {
+   "title": "Fixed input",
+   "code": "{\"title\": \"Pump \\\"A\\\" check\", \"count\": 3}\n// Valid JSON."
+  }
+ ],
+ "faqs": [
+  {
+   "q": "How do I check if JSON is valid?",
+   "a": "Paste it into a JSON validator and click Validate. A valid document shows a confirmation, and an invalid one shows the line and column of the first problem."
+  },
+  {
+   "q": "What are the most common JSON errors?",
+   "a": "Trailing commas, single quotes instead of double quotes, property names without quotes, unescaped quotation marks inside text, and comments, which JSON does not allow."
+  },
+  {
+   "q": "Does valid JSON always work with Parse JSON?",
+   "a": "No. Valid syntax only means the text can be read. Parse JSON also needs the data to match the schema you gave it, so a missing property or a different type can still cause an error."
+  }
+ ],
+ "relatedTools": [
+  "json-formatter",
+  "json-minifier",
+  "json-schema-validator"
+ ],
+ "useCaseTitle": "Real-world use case: building a JSON body by hand in an HTTP action",
+ "useCase": [
+  "Say you call a REST API from Power Automate and type the request body yourself, mixing text with dynamic content, such as a name property that holds the trigger's title. It works in testing. A week later the flow fails with 400 Bad Request. The reason is simple: someone typed a title that contains a quotation mark, which closes the string early and makes the JSON invalid.",
+  "Validating a sample of the final request body, copied from the action's inputs in the run history, shows the problem at once. The lasting fix is to stop assembling JSON from loose text. Escape quotation marks and line breaks in dynamic values, for example with replace(), or build the body as an object so Power Automate writes the JSON for you.",
+  "The same check helps in Power Apps. When you build JSON text in a formula with the & operator or Concatenate, a missing quote is easy to make. And when you use ParseJSON on text that came from a flow, validating a sample response first shows whether the problem is in your formula or in the data.",
+  "Remember what validation covers. It confirms the syntax, not the meaning. For Parse JSON schema errors, where the JSON is valid but does not match the expected shape, compare the formatted JSON with the schema, or regenerate the schema with Use sample payload to generate schema."
+ ],
+ "whyUs": "Request bodies and API responses often contain customer names, IDs and internal fields. PowerApps Ninja validates in your browser, so nothing is uploaded, logged or stored. Because the page is written for Power Platform work, the examples show real flow problems rather than generic textbook errors."
+}
