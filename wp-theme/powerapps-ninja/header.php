@@ -42,9 +42,10 @@
 				)
 			);
 			?>
+			<div class="mobile-search"><?php get_search_form(); ?></div>
 		</nav>
 		<div class="nav-end">
-			<a class="icon-btn" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" aria-label="<?php esc_attr_e( 'Search the blog', 'powerapps-ninja' ); ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+			<a class="icon-btn search-btn" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" aria-label="<?php esc_attr_e( 'Search the blog', 'powerapps-ninja' ); ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
 			<a class="pill" href="<?php echo esc_url( pn_tool_url( 'blog/' ) ); ?>"><?php esc_html_e( 'Blog', 'powerapps-ninja' ); ?></a>
 		</div>
 	</div>

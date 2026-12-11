@@ -34,7 +34,10 @@ get_header();
 				<?php if ( has_post_thumbnail() ) : ?>
 					<figure class="featured"><?php the_post_thumbnail( 'large', array( 'fetchpriority' => 'high' ) ); ?></figure>
 				<?php endif; ?>
-				<?php $pn_toc = pn_toc_html(); ?>
+				<?php
+				$pn_toc      = pn_toc_html();
+				$pn_toc_side = pn_toc_html( true );
+				?>
 				<?php if ( $pn_toc ) : ?><div class="toc-mobile"><?php echo $pn_toc; // phpcs:ignore -- escaped in pn_toc_html. ?></div><?php endif; ?>
 				<div class="entry-content">
 					<?php
@@ -60,16 +63,17 @@ get_header();
 				?>
 			</article>
 			<aside class="sidebar" aria-label="<?php esc_attr_e( 'Sidebar', 'powerapps-ninja' ); ?>">
+				<div class="side-box">
+					<h2><?php esc_html_e( 'Free tools', 'powerapps-ninja' ); ?></h2>
+					<ul>
+						<?php foreach ( pn_popular_tools() as $slug => $name ) : ?>
+							<li><a href="<?php echo esc_url( pn_tool_url( $slug . '/' ) ); ?>"><?php echo esc_html( $name ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
 				<div class="sidebar-inner">
-					<?php if ( $pn_toc ) { echo pn_toc_html( true ); } // phpcs:ignore ?>
-					<div class="side-box">
-						<h2><?php esc_html_e( 'Free tools', 'powerapps-ninja' ); ?></h2>
-						<ul>
-							<?php foreach ( pn_popular_tools() as $slug => $name ) : ?>
-								<li><a href="<?php echo esc_url( pn_tool_url( $slug . '/' ) ); ?>"><?php echo esc_html( $name ); ?></a></li>
-							<?php endforeach; ?>
-						</ul>
-					</div>
+					<?php if ( $pn_toc_side ) { echo '<div class="side-toc">' . $pn_toc_side . '</div>'; } // phpcs:ignore ?>
+					<?php echo pn_ad( 'sidebar' ); // phpcs:ignore WordPress.Security.EscapeOutput -- built in pn_ad(). ?>
 				</div>
 			</aside>
 		</div>

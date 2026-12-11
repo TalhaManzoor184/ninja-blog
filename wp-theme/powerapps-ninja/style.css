@@ -3,7 +3,7 @@ Theme Name: PowerApps Ninja
 Theme URI: https://thepowerappsninja.com/
 Author: PowerApps Ninja
 Description: Fast, clean blog theme for PowerApps Ninja that matches the free tools site: same header, footer and purple brand, readable tutorials with a table of contents, author box and related posts. No page builder, no jQuery, light and dark mode.
-Version: 1.0.0
+Version: 1.1.0
 Requires at least: 6.2
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -28,7 +28,7 @@ img{max-width:100%;height:auto}
 .site-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .admin-bar .site-header{top:32px}
 @media (max-width:782px){.admin-bar .site-header{top:0;position:relative}}
-.nav{display:flex;align-items:center;gap:.5rem 1.25rem;flex-wrap:wrap;padding:.7rem 0}
+.nav{display:flex;align-items:center;gap:.5rem 1.25rem;flex-wrap:wrap;padding-block:.7rem}
 .brand{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.05rem;color:var(--fg);text-decoration:none}
 .brand svg{width:28px;height:28px;flex:none}
 .menu{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;list-style:none;margin:0;padding:0;font-size:.92rem}
@@ -39,15 +39,22 @@ img{max-width:100%;height:auto}
 .icon-btn{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:999px;border:1px solid var(--line);color:var(--fg);background:var(--card)}
 .icon-btn svg{width:18px;height:18px}
 .nav-toggle{display:none}
+.mobile-search{display:none}
 @media (max-width:860px){
-  .nav-toggle{display:block;margin-left:auto}
+  .nav{gap:.5rem .6rem}
+  .nav-end{order:2;margin-left:auto}
+  .nav-toggle{order:3}
+  .nav-main{order:4}
+  .search-btn{display:none}
+  .mobile-search{display:block;padding:.2rem 0 .6rem}
+  .nav-toggle{display:block}
   .nav-toggle summary{list-style:none;cursor:pointer}
   .nav-toggle summary::-webkit-details-marker{display:none}
   .nav-main{display:none}
   .nav-toggle[open]+.nav-main,.nav-toggle[open]~.nav-main{display:block;width:100%}
   .nav-main .menu{flex-direction:column;gap:.6rem;padding:.6rem 0 .4rem}
-  .nav-end{margin-left:0}
 }
+@media (max-width:380px){.brand{font-size:.98rem}.pill{padding:.3rem .75rem}}
 
 /* Page layout */
 .site-main{padding:1.5rem 0 3rem}
@@ -90,7 +97,7 @@ img{max-width:100%;height:auto}
 
 /* Single post */
 .post-layout{display:grid;gap:2.5rem;grid-template-columns:minmax(0,1fr)}
-@media (min-width:1024px){.post-layout{grid-template-columns:minmax(0,46rem) 16.5rem;justify-content:center}}
+@media (min-width:1024px){.post-layout{grid-template-columns:minmax(0,46rem) 300px;justify-content:center}}
 .entry-header h1{font-size:clamp(1.8rem,3.6vw,2.5rem);line-height:1.2;margin:.4rem 0 .8rem}
 .byline{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem;font-size:.88rem;color:var(--muted)}
 .byline img{border-radius:999px;width:32px;height:32px}
@@ -104,8 +111,27 @@ img{max-width:100%;height:auto}
 .toc a{color:var(--fg);text-decoration:none}
 .toc a:hover{color:var(--brand)}
 .toc-mobile{margin:1.25rem 0}
-.sidebar{display:none}
-@media (min-width:1024px){.toc-mobile{display:none}.sidebar{display:block}.sidebar-inner{position:sticky;top:5rem;display:grid;gap:1rem}}
+.sidebar{display:flex;flex-direction:column;gap:1rem}
+.sidebar-inner{display:grid;gap:1rem}
+.sidebar .side-toc,.sidebar .ad-sidebar{display:none}
+@media (min-width:1024px){
+  .toc-mobile{display:none}
+  .sidebar .side-toc,.sidebar .ad-sidebar{display:block}
+  .sidebar-inner{position:sticky;top:5rem}
+  .sidebar{align-self:stretch}
+  .side-toc .toc{max-height:calc(100vh - 7rem);overflow:auto}
+  .sidebar-inner:has(.ad-sidebar) .side-toc .toc{max-height:max(9rem,calc(100vh - 6rem - 640px))}
+}
+/* Ads: reserved space so the page does not jump when an ad loads */
+.ad-box{text-align:center;margin:0 auto}
+.ad-label{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+.ad-sidebar{width:300px;min-height:250px}
+.ad-sidebar .adsbygoogle{min-height:250px}
+.entry-content .ad-article{margin:2rem 0;min-height:120px;clear:both}
+.ad-placeholder{display:grid;place-items:center;border:2px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.85rem;padding:1rem}
+.ad-sidebar.ad-placeholder{height:600px}
+.entry-content .ad-article.ad-placeholder{min-height:250px}
+.ad-widget{max-width:100%;overflow:hidden}
 .side-box{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:1rem 1.1rem;font-size:.9rem}
 .side-box h2{font-size:.95rem;margin:0 0 .5rem}
 .side-box ul{list-style:none;margin:0;padding:0}
@@ -167,7 +193,7 @@ img{max-width:100%;height:auto}
 
 /* Footer (same as the tools site) */
 .site-footer{margin-top:4rem;border-top:4px solid var(--brand);background:var(--card)}
-.footer-grid{display:grid;gap:2rem;padding:2.5rem 0;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.footer-grid{display:grid;gap:2rem;padding-block:2.5rem;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .footer-grid p,.footer-grid li{font-size:.9rem;color:var(--muted)}
 .footer-grid .title{font-weight:600;color:var(--fg);margin:0 0 .75rem}
 .footer-grid ul{list-style:none;margin:0;padding:0}
@@ -175,4 +201,4 @@ img{max-width:100%;height:auto}
 .footer-grid a{color:var(--muted);text-decoration:none}
 .footer-grid a:hover{color:var(--brand)}
 .contact-list li{display:flex;gap:.5rem}
-.footer-bottom{border-top:1px solid var(--line);padding:1rem 0;font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+.footer-bottom{border-top:1px solid var(--line);padding-block:1rem;font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}

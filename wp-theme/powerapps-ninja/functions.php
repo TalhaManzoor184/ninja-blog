@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PN_VERSION', '1.0.0' );
+define( 'PN_VERSION', '1.1.0' );
 
 /* ------------------------------------------------------------------ setup */
 
@@ -65,6 +65,8 @@ function pn_defaults() {
 		'pn_email'          => 'info@thepowerappsninja.com',
 		'pn_author_bio'     => 'Microsoft Power Platform and Dynamics 365 consultant. Writes hands-on guides from real client projects: Power Apps, Power Automate, Power Pages, Dataverse and Dynamics 365 CE.',
 		'pn_adsense_client' => 'ca-pub-2449623955405351',
+		'pn_ad_slot_sidebar' => '',
+		'pn_ad_slot_article' => '',
 	);
 }
 
@@ -83,6 +85,8 @@ add_action( 'customize_register', function ( $wp_customize ) {
 		'pn_email'          => array( __( 'Email', 'powerapps-ninja' ), 'email', 'sanitize_email' ),
 		'pn_author_bio'     => array( __( 'Author bio when the user profile has none', 'powerapps-ninja' ), 'textarea', 'sanitize_textarea_field' ),
 		'pn_adsense_client' => array( __( 'AdSense publisher ID (ca-pub-…). Leave empty if a plugin adds AdSense.', 'powerapps-ninja' ), 'text', 'sanitize_text_field' ),
+		'pn_ad_slot_sidebar' => array( __( 'Ad unit ID for the right sidebar (numbers only, from AdSense → Ads → By ad unit). Desktop.', 'powerapps-ninja' ), 'text', 'pn_sanitize_slot' ),
+		'pn_ad_slot_article' => array( __( 'Ad unit ID inside the article, after the introduction. Shows on all screens.', 'powerapps-ninja' ), 'text', 'pn_sanitize_slot' ),
 	);
 	$d = pn_defaults();
 	foreach ( $fields as $id => $f ) {
@@ -92,6 +96,82 @@ add_action( 'customize_register', function ( $wp_customize ) {
 } );
 
 /* --------------------------------------------------------------- AdSense */
+
+function pn_sanitize_slot( $v ) {
+	return preg_replace( '/\D/', '', (string) $v );
+}
+
+add_action( 'widgets_init', function () {
+	register_sidebar(
+		array(
+			'id'            => 'pn-sidebar-ad',
+			'name'          => __( 'Right sidebar ad (300 px wide, sticky)', 'powerapps-ninja' ),
+			'description'   => __( 'Paste an ad code in a Custom HTML widget. Used instead of the sidebar ad unit ID from Customize.', 'powerapps-ninja' ),
+			'before_widget' => '<div class="ad-widget">',
+			'after_widget'  => '</div>',
+		)
+	);
+	register_sidebar(
+		array(
+			'id'            => 'pn-article-ad',
+			'name'          => __( 'In-article ad (after the introduction)', 'powerapps-ninja' ),
+			'description'   => __( 'Paste an ad code in a Custom HTML widget. Used instead of the in-article ad unit ID from Customize.', 'powerapps-ninja' ),
+			'before_widget' => '<div class="ad-widget">',
+			'after_widget'  => '</div>',
+		)
+	);
+} );
+
+/**
+ * An ad place: the widget area if it has widgets, else an AdSense unit when an ad unit ID is set,
+ * else (only for admins) a dashed marker showing where the ad will go. Visitors never see an empty box.
+ *
+ * @param string $where 'sidebar' or 'article'.
+ */
+function pn_ad( $where ) {
+	$area   = 'sidebar' === $where ? 'pn-sidebar-ad' : 'pn-article-ad';
+	$slot   = pn_opt( 'sidebar' === $where ? 'pn_ad_slot_sidebar' : 'pn_ad_slot_article' );
+	$client = trim( (string) pn_opt( 'pn_adsense_client' ) );
+	$label  = '<span class="ad-label">' . esc_html__( 'Advertisement', 'powerapps-ninja' ) . '</span>';
+	if ( is_active_sidebar( $area ) ) {
+		ob_start();
+		dynamic_sidebar( $area );
+		return '<aside class="ad-box ad-' . esc_attr( $where ) . '" aria-label="' . esc_attr__( 'Advertisement', 'powerapps-ninja' ) . '">' . $label . ob_get_clean() . '</aside>';
+	}
+	if ( $slot && preg_match( '/^ca-pub-\d{10,20}$/', $client ) ) {
+		$format = 'sidebar' === $where ? 'vertical' : 'auto';
+		return '<aside class="ad-box ad-' . esc_attr( $where ) . '" aria-label="' . esc_attr__( 'Advertisement', 'powerapps-ninja' ) . '">' . $label
+			. '<ins class="adsbygoogle" style="display:block" data-ad-client="' . esc_attr( $client ) . '" data-ad-slot="' . esc_attr( $slot ) . '" data-ad-format="' . $format . '" data-full-width-responsive="true"></ins>'
+			. '<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></aside>';
+	}
+	if ( current_user_can( 'edit_theme_options' ) ) {
+		return '<aside class="ad-box ad-' . esc_attr( $where ) . ' ad-placeholder">' . esc_html(
+			'sidebar' === $where ? __( 'Ad space 300 × 600 (only admins see this). Set it in Customize → PowerApps Ninja or Widgets.', 'powerapps-ninja' )
+				: __( 'In-article ad space (only admins see this). Set it in Customize → PowerApps Ninja or Widgets.', 'powerapps-ninja' )
+		) . '</aside>';
+	}
+	return '';
+}
+
+/** Put the in-article ad after the introduction (before the second H2), or after the 3rd paragraph. */
+add_filter( 'the_content', function ( $content ) {
+	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() || get_the_ID() !== get_queried_object_id() ) {
+		return $content;
+	}
+	$ad = pn_ad( 'article' );
+	if ( ! $ad ) {
+		return $content;
+	}
+	$parts = preg_split( '#(?=<h2[\s>])#i', $content );
+	if ( count( $parts ) >= 3 ) {
+		$parts[1] .= $ad;
+		return implode( '', $parts );
+	}
+	$n = 0;
+	return preg_replace_callback( '#</p>#i', function ( $m ) use ( &$n, $ad ) {
+		return ( 3 === ++$n ) ? $m[0] . $ad : $m[0];
+	}, $content );
+}, 25 );
 
 add_action( 'wp_head', function () {
 	$client = trim( (string) pn_opt( 'pn_adsense_client' ) );
@@ -231,10 +311,11 @@ function pn_breadcrumbs() {
  * Gives every H2 in a post an id (keeping existing ones) and collects them for the table of contents.
  */
 function pn_toc_prepare( $content ) {
-	$GLOBALS['pn_toc_items'] = array();
-	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+	// Only the main post's content counts: excerpts of related posts also run this filter.
+	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() || get_the_ID() !== get_queried_object_id() ) {
 		return $content;
 	}
+	$GLOBALS['pn_toc_items'] = array();
 	$used = array();
 	return preg_replace_callback(
 		'#<h2([^>]*)>(.*?)</h2>#is',
