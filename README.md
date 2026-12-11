@@ -95,3 +95,7 @@ The tools site (thepowerappsninja.com home page, tools, About, `/blog/`) is buil
 Its sitemap is `tools-sitemap.xml`; `/sitemap.xml` belongs to the WordPress SEO plugin. **After the first upload, delete the old `sitemap.xml` file from `public_html`** (it hid WordPress's sitemap).
 
 Repo variables `AUTHOR_NAME` and `AUTHOR_CERTS` fill the About page.
+
+## WordPress theme (`wp-theme/`)
+
+`wp-theme/powerapps-ninja.zip` is the blog theme that matches the tools site (same header, footer and brand). Install: WordPress → Appearance → Themes → Add New → Upload Theme. Contact details, footer text, default author bio and the AdSense ID are in Appearance → Customize → PowerApps Ninja.
